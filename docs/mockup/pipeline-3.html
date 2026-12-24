@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline - Mockup 3 - Minimal Compact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: #F0F4F5;
+            color: #073B4C;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: white;
+            padding: 24px 12px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #06D6A0;
+            margin-bottom: 32px;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            margin-bottom: 2px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #F0F4F5;
+        }
+
+        .nav-item.active {
+            background: #E6F7F2;
+            color: #04A078;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .summary-inline {
+            display: flex;
+            gap: 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        .summary-inline span {
+            color: #5A6C74;
+        }
+
+        .summary-inline strong {
+            color: #073B4C;
+            font-weight: 700;
+        }
+
+        .board {
+            display: flex;
+            gap: 12px;
+            min-height: 600px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 270px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column-header {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #F0F4F5;
+        }
+
+        .column-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .column-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .column.new .column-indicator {
+            background: #06D6A0;
+        }
+
+        .column.qualified .column-indicator {
+            background: #FFC145;
+        }
+
+        .column.proposal .column-indicator {
+            background: #F78C6B;
+        }
+
+        .column.negotiation .column-indicator {
+            background: #118AB2;
+        }
+
+        .column-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .column-stats {
+            font-size: 11px;
+            color: #5A6C74;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .column-cards {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #FAFBFC;
+            padding: 14px;
+            border-radius: 6px;
+            cursor: move;
+            transition: all 0.2s;
+            border: 1px solid #E8EBED;
+        }
+
+        .card:hover {
+            border-color: #CDD8DB;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card.late {
+            border-color: #EF476F;
+            background: #FFFAFB;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .late-dot {
+            width: 6px;
+            height: 6px;
+            background: #EF476F;
+            border-radius: 50%;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .card-org {
+            font-size: 12px;
+            color: #5A6C74;
+            margin-bottom: 10px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #E8EBED;
+        }
+
+        .card-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .card-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: #5A6C74;
+        }
+
+        .card.late .card-date {
+            color: #EF476F;
+            font-weight: 700;
+        }
+
+        .add-button {
+            background: transparent;
+            border: 1px dashed #CDD8DB;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            color: #5A6C74;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .add-button:hover {
+            border-color: #06D6A0;
+            color: #06D6A0;
+            border-style: solid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Accountable</div>
+            <div class="nav-item">Dashboard</div>
+            <div class="nav-item">Organizations</div>
+            <div class="nav-item">Contacts</div>
+            <div class="nav-item">Deals</div>
+            <div class="nav-item active">Pipeline</div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Pipeline</h1>
+                <div class="summary-inline">
+                    <div><span>Pipeline:</span> <strong>$847,500</strong></div>
+                    <div><span>Expected:</span> <strong>$423,750</strong></div>
+                    <div><span>Deals:</span> <strong>18</strong></div>
+                </div>
+            </div>
+
+            <div class="board">
+                <div class="column new">
+                    <div class="column-header">
+                        <div class="column-title-row">
+                            <div class="column-indicator"></div>
+                            <div class="column-title">New</div>
+                        </div>
+                        <div class="column-stats">8 deals • $240K total • $24K exp</div>
+                    </div>
+                    <div class="column-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Enterprise Platform Integration</div>
+                            </div>
+                            <div class="card-org">TechCorp Inc</div>
+                            <div class="card-footer">
+                                <div class="card-value">$85,000</div>
+                                <div class="card-date">Jan 30</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Cloud Migration Project</div>
+                            </div>
+                            <div class="card-org">DataFlow Systems</div>
+                            <div class="card-footer">
+                                <div class="card-value">$52,000</div>
+                                <div class="card-date">Feb 15</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Security Audit Service</div>
+                            </div>
+                            <div class="card-org">SecureBank</div>
+                            <div class="card-footer">
+                                <div class="card-value">$38,000</div>
+                                <div class="card-date">Mar 1</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button">+ Add</button>
+                </div>
+
+                <div class="column qualified">
+                    <div class="column-header">
+                        <div class="column-title-row">
+                            <div class="column-indicator"></div>
+                            <div class="column-title">Qualified</div>
+                        </div>
+                        <div class="column-stats">5 deals • $285K total • $85.5K exp</div>
+                    </div>
+                    <div class="column-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">AI Analytics Implementation</div>
+                            </div>
+                            <div class="card-org">InnovateHealth</div>
+                            <div class="card-footer">
+                                <div class="card-value">$125,000</div>
+                                <div class="card-date">Jan 20</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Customer Portal Development</div>
+                            </div>
+                            <div class="card-org">RetailPro</div>
+                            <div class="card-footer">
+                                <div class="card-value">$67,000</div>
+                                <div class="card-date">Feb 10</div>
+                            </div>
+                        </div>
+                        <div class="card late">
+                            <div class="card-header">
+                                <div class="card-title">Legacy System Modernization</div>
+                                <div class="late-dot"></div>
+                            </div>
+                            <div class="card-org">ManuCorp</div>
+                            <div class="card-footer">
+                                <div class="card-value">$43,000</div>
+                                <div class="card-date">Dec 15</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button">+ Add</button>
+                </div>
+
+                <div class="column proposal">
+                    <div class="column-header">
+                        <div class="column-title-row">
+                            <div class="column-indicator"></div>
+                            <div class="column-title">Proposal</div>
+                        </div>
+                        <div class="column-stats">3 deals • $195K total • $97.5K exp</div>
+                    </div>
+                    <div class="column-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">ERP System Upgrade</div>
+                            </div>
+                            <div class="card-org">GlobalManufacturing</div>
+                            <div class="card-footer">
+                                <div class="card-value">$98,000</div>
+                                <div class="card-date">Jan 15</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Mobile App Development</div>
+                            </div>
+                            <div class="card-org">FinTech Solutions</div>
+                            <div class="card-footer">
+                                <div class="card-value">$55,000</div>
+                                <div class="card-date">Feb 5</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Data Warehouse Setup</div>
+                            </div>
+                            <div class="card-org">Analytics Co</div>
+                            <div class="card-footer">
+                                <div class="card-value">$42,000</div>
+                                <div class="card-date">Jan 25</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button">+ Add</button>
+                </div>
+
+                <div class="column negotiation">
+                    <div class="column-header">
+                        <div class="column-title-row">
+                            <div class="column-indicator"></div>
+                            <div class="column-title">Negotiation</div>
+                        </div>
+                        <div class="column-stats">2 deals • $127.5K total • $89.3K exp</div>
+                    </div>
+                    <div class="column-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">Infrastructure Overhaul</div>
+                            </div>
+                            <div class="card-org">MegaCorp Industries</div>
+                            <div class="card-footer">
+                                <div class="card-value">$87,500</div>
+                                <div class="card-date">Jan 10</div>
+                            </div>
+                        </div>
+                        <div class="card late">
+                            <div class="card-header">
+                                <div class="card-title">Compliance Software License</div>
+                                <div class="late-dot"></div>
+                            </div>
+                            <div class="card-org">HealthCare Plus</div>
+                            <div class="card-footer">
+                                <div class="card-value">$40,000</div>
+                                <div class="card-date">Dec 18</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-button">+ Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

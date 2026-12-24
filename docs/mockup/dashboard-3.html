@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mockup 3 - Compact Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: #F0F4F5;
+            color: #073B4C;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: white;
+            padding: 24px 12px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #06D6A0;
+            margin-bottom: 32px;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            padding: 10px 12px;
+            margin-bottom: 2px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #F0F4F5;
+        }
+
+        .nav-item.active {
+            background: #E6F7F2;
+            color: #04A078;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+
+        .metric-card.primary {
+            border-left-color: #06D6A0;
+        }
+
+        .metric-card.secondary {
+            border-left-color: #FFC145;
+        }
+
+        .metric-card.tertiary {
+            border-left-color: #F78C6B;
+        }
+
+        .metric-card.info {
+            border-left-color: #118AB2;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #5A6C74;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .metric-change {
+            font-size: 11px;
+            color: #06D6A0;
+            margin-top: 4px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .card-info {
+            font-size: 11px;
+            color: #5A6C74;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 240px;
+        }
+
+        .funnel-compact {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 240px;
+            justify-content: center;
+        }
+
+        .funnel-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .funnel-name {
+            width: 80px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .funnel-bar-bg {
+            flex: 1;
+            height: 32px;
+            background: #F0F4F5;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .funnel-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .bottom-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .list-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .list-item {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: #F9FAFB;
+            border-left: 3px solid transparent;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .list-item.overdue {
+            border-left-color: #EF476F;
+            background: #FFF5F7;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .item-badge {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .item-badge.note {
+            background: #E6F7F2;
+            color: #04A078;
+        }
+
+        .item-badge.call {
+            background: #FFF4E0;
+            color: #CC9A37;
+        }
+
+        .item-badge.email {
+            background: #FFE9E5;
+            color: #C46E56;
+        }
+
+        .item-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #5A6C74;
+        }
+
+        .item-date.overdue {
+            color: #EF476F;
+            font-weight: 700;
+        }
+
+        .item-desc {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .item-meta {
+            font-size: 12px;
+            color: #5A6C74;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Accountable</div>
+            <div class="nav-item active">Dashboard</div>
+            <div class="nav-item">Organizations</div>
+            <div class="nav-item">Contacts</div>
+            <div class="nav-item">Deals</div>
+            <div class="nav-item">Pipeline</div>
+        </div>
+
+        <div class="main-content">
+            <h1>Dashboard</h1>
+
+            <div class="metrics-row">
+                <div class="metric-card primary">
+                    <div class="metric-label">Pipeline</div>
+                    <div class="metric-value">$847K</div>
+                    <div class="metric-change">18 deals</div>
+                </div>
+                <div class="metric-card secondary">
+                    <div class="metric-label">Expected</div>
+                    <div class="metric-value">$424K</div>
+                    <div class="metric-change">50% conversion</div>
+                </div>
+                <div class="metric-card tertiary">
+                    <div class="metric-label">This Month</div>
+                    <div class="metric-value">$215K</div>
+                    <div class="metric-change">+23% vs last</div>
+                </div>
+                <div class="metric-card info">
+                    <div class="metric-label">Follow-ups</div>
+                    <div class="metric-value">4</div>
+                    <div class="metric-change">2 overdue</div>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-title">Revenue (Last 6 Months)</div>
+                        <div class="card-info">Total: $1,013K</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-title">Sales Funnel</div>
+                        <div class="card-info">18 deals</div>
+                    </div>
+                    <div class="funnel-compact">
+                        <div class="funnel-row">
+                            <div class="funnel-name">New</div>
+                            <div class="funnel-bar-bg">
+                                <div class="funnel-bar-fill" style="width: 100%; background: #06D6A0;">8 • $240K</div>
+                            </div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-name">Qualified</div>
+                            <div class="funnel-bar-bg">
+                                <div class="funnel-bar-fill" style="width: 75%; background: #FFC145; color: #073B4C;">5 • $285K</div>
+                            </div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-name">Proposal</div>
+                            <div class="funnel-bar-bg">
+                                <div class="funnel-bar-fill" style="width: 50%; background: #F78C6B;">3 • $195K</div>
+                            </div>
+                        </div>
+                        <div class="funnel-row">
+                            <div class="funnel-name">Negotiation</div>
+                            <div class="funnel-bar-bg">
+                                <div class="funnel-bar-fill" style="width: 35%; background: #118AB2;">2 • $127K</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-section">
+                <div class="list-card">
+                    <div class="card-header">
+                        <div class="card-title">Recent Activity</div>
+                        <div class="card-info">Last 10</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-badge note">Note</span>
+                            <span class="item-date">Dec 23</span>
+                        </div>
+                        <div class="item-desc">Initial discovery call completed</div>
+                        <div class="item-meta">TechCorp - Sarah Johnson</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-badge call">Call</span>
+                            <span class="item-date">Dec 22</span>
+                        </div>
+                        <div class="item-desc">Discussed pricing and timeline</div>
+                        <div class="item-meta">HealthFlow - Mike Chen</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-badge email">Email</span>
+                            <span class="item-date">Dec 22</span>
+                        </div>
+                        <div class="item-desc">Sent proposal document</div>
+                        <div class="item-meta">FinBank - Emma Davis</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-badge note">Note</span>
+                            <span class="item-date">Dec 21</span>
+                        </div>
+                        <div class="item-desc">Moved from Proposal to Negotiation</div>
+                        <div class="item-meta">RetailCo Deal</div>
+                    </div>
+                </div>
+
+                <div class="list-card">
+                    <div class="card-header">
+                        <div class="card-title">Follow-ups</div>
+                        <div class="card-info">4 pending</div>
+                    </div>
+                    <div class="list-item overdue">
+                        <div class="item-header">
+                            <span class="item-date overdue">Dec 20</span>
+                        </div>
+                        <div class="item-desc">Review contract terms</div>
+                        <div class="item-meta">ManuCorp - John Smith</div>
+                    </div>
+                    <div class="list-item overdue">
+                        <div class="item-header">
+                            <span class="item-date overdue">Dec 21</span>
+                        </div>
+                        <div class="item-desc">Send updated proposal</div>
+                        <div class="item-meta">TechStart - Lisa Wang</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-date">Dec 26</span>
+                        </div>
+                        <div class="item-desc">Schedule demo call</div>
+                        <div class="item-meta">HealthPlus - David Brown</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-header">
+                            <span class="item-date">Dec 28</span>
+                        </div>
+                        <div class="item-desc">Follow up on decision</div>
+                        <div class="item-meta">FinTech Inc - Rachel Green</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [125000, 158000, 142000, 198000, 175000, 215000],
+                    borderColor: '#06D6A0',
+                    backgroundColor: 'rgba(6, 214, 160, 0.1)',
+                    tension: 0.3,
+                    fill: true,
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#06D6A0',
+                    pointBorderColor: 'white',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000) + 'K';
+                            },
+                            font: {
+                                size: 11
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 11
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

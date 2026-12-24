@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mockup 1 - Clean & Minimal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: #F0F4F5;
+            color: #073B4C;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: white;
+            padding: 32px 16px;
+            border-right: 1px solid #CDD8DB;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #06D6A0;
+            margin-bottom: 48px;
+            padding: 0 16px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-item:hover {
+            background: #F0F4F5;
+        }
+
+        .nav-item.active {
+            background: #06D6A0;
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 48px;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #5A6C74;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .stat-card.primary .stat-value {
+            color: #06D6A0;
+        }
+
+        .stat-card.secondary .stat-value {
+            color: #FFC145;
+        }
+
+        .stat-card.tertiary .stat-value {
+            color: #F78C6B;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .activity-card, .followup-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .activity-item, .followup-item {
+            padding: 16px;
+            border-bottom: 1px solid #F0F4F5;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .activity-item:last-child, .followup-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-type {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .activity-type.note {
+            background: #E6F7F2;
+            color: #06D6A0;
+        }
+
+        .activity-type.call {
+            background: #FFF4E0;
+            color: #FFC145;
+        }
+
+        .activity-type.email {
+            background: #FFE9E5;
+            color: #F78C6B;
+        }
+
+        .activity-desc {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .activity-meta {
+            font-size: 12px;
+            color: #5A6C74;
+        }
+
+        .activity-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #5A6C74;
+        }
+
+        .followup-item.overdue {
+            border-left: 3px solid #EF476F;
+            padding-left: 13px;
+        }
+
+        .followup-date.overdue {
+            color: #EF476F;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Accountable</div>
+            <div class="nav-item active">Dashboard</div>
+            <div class="nav-item">Organizations</div>
+            <div class="nav-item">Contacts</div>
+            <div class="nav-item">Deals</div>
+            <div class="nav-item">Pipeline</div>
+        </div>
+
+        <div class="main-content">
+            <h1>Dashboard</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-label">Open Pipeline</div>
+                    <div class="stat-value">$847,500</div>
+                </div>
+                <div class="stat-card secondary">
+                    <div class="stat-label">Expected Revenue</div>
+                    <div class="stat-value">$423,750</div>
+                </div>
+                <div class="stat-card tertiary">
+                    <div class="stat-label">Open Deals</div>
+                    <div class="stat-value">18</div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-title">Revenue (Last 6 Months)</div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Sales Funnel</div>
+                    <div class="chart-container">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="activity-card">
+                    <div class="chart-title">Recent Activity</div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-type note">Note</span>
+                            <div class="activity-desc">Initial discovery call completed</div>
+                            <div class="activity-meta">TechCorp - Sarah Johnson</div>
+                        </div>
+                        <div class="activity-date">Dec 23</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-type call">Call</span>
+                            <div class="activity-desc">Discussed pricing and timeline</div>
+                            <div class="activity-meta">HealthFlow - Mike Chen</div>
+                        </div>
+                        <div class="activity-date">Dec 22</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-type email">Email</span>
+                            <div class="activity-desc">Sent proposal document</div>
+                            <div class="activity-meta">FinBank - Emma Davis</div>
+                        </div>
+                        <div class="activity-date">Dec 22</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <span class="activity-type note">Note</span>
+                            <div class="activity-desc">Moved from Proposal to Negotiation</div>
+                            <div class="activity-meta">RetailCo Deal</div>
+                        </div>
+                        <div class="activity-date">Dec 21</div>
+                    </div>
+                </div>
+
+                <div class="followup-card">
+                    <div class="chart-title">Follow-ups</div>
+                    <div class="followup-item overdue">
+                        <div class="activity-info">
+                            <div class="activity-desc">Review contract terms</div>
+                            <div class="activity-meta">ManuCorp - John Smith</div>
+                        </div>
+                        <div class="activity-date followup-date overdue">Dec 20</div>
+                    </div>
+                    <div class="followup-item overdue">
+                        <div class="activity-info">
+                            <div class="activity-desc">Send updated proposal</div>
+                            <div class="activity-meta">TechStart - Lisa Wang</div>
+                        </div>
+                        <div class="activity-date followup-date overdue">Dec 21</div>
+                    </div>
+                    <div class="followup-item">
+                        <div class="activity-info">
+                            <div class="activity-desc">Schedule demo call</div>
+                            <div class="activity-meta">HealthPlus - David Brown</div>
+                        </div>
+                        <div class="activity-date followup-date">Dec 26</div>
+                    </div>
+                    <div class="followup-item">
+                        <div class="activity-info">
+                            <div class="activity-desc">Follow up on decision</div>
+                            <div class="activity-meta">FinTech Inc - Rachel Green</div>
+                        </div>
+                        <div class="activity-date followup-date">Dec 28</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [125000, 158000, 142000, 198000, 175000, 215000],
+                    borderColor: '#06D6A0',
+                    backgroundColor: 'rgba(6, 214, 160, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#06D6A0',
+                    pointBorderColor: 'white',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + (value / 1000) + 'K';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Funnel Chart
+        const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+        new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['New', 'Qualified', 'Proposal', 'Negotiation'],
+                datasets: [{
+                    label: 'Deals',
+                    data: [8, 5, 3, 2],
+                    backgroundColor: ['#06D6A0', '#FFC145', '#F78C6B', '#118AB2']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 2
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
