@@ -10,11 +10,11 @@ Accountable is a business management system: a sales CRM that will grow into a f
 
 ### Five sections
 
-- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month, the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing how much value reaches each stage, recent activity, and the follow-ups that are coming up or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call.
+- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month (showing the last 6 months), the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing the current state (deals currently at each stage), recent activity (last 10 items), and the follow-ups that are coming up or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call.
 - **Organizations**: the companies we do business with. Open one to see its contacts and deals.
 - **Contacts**: the people we deal with, including leads and customers, with a filter by status. Open one to see their organization and a timeline of everything that has happened with them.
 - **Deals**: the potential sales, with each one's stage, value and close date. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
-- **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves.
+- **Pipeline**: the deals as cards on a board, one column per stage. Drag a card to another column to change the deal's stage, or within a column to change its place; a card can be dropped anywhere in a column, and it stays where it was dropped. Cards that haven't been manually reordered are sorted by value (highest first). A new deal can be added straight into a column, at that stage. The board shows the total value and expected revenue of the deals still open, each column shows its own, and the figures change as soon as a card moves.
 
 Every table has a search box, columns you can sort by clicking their headings, a way to add a new record, and edit and delete on each row. That's how we add a new deal, a new lead or a new customer. Deleting asks first, and says what will happen to the records linked to the one being deleted.
 
@@ -22,10 +22,10 @@ From any contact or deal you can log an activity (a note, call or email) and giv
 
 ### Four kinds of record
 
-- **Organization**: a company we do business with. Name, website, industry and notes. An organization has many contacts and many deals.
-- **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
-- **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
-- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
+- **Organization**: a company we do business with. Name (required), website, industry and notes. Industry is selected from a dropdown: Technology, Healthcare, Finance, Manufacturing, Retail. An organization has many contacts and many deals.
+- **Contact**: a person we deal with. Name (required), email (required), phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
+- **Deal**: a potential sale. Name (required), the organization (required) and the main contact it is with, its stage (required: New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars (required), its probability of close, and its expected or actual close date. Each stage has a usual probability of close (New: 10%, Qualified: 30%, Proposal: 50%, Negotiation: 70%, Won: 100%, Lost: 0%), and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes. Expected revenue is calculated as the deal's value times its probability percentage.
+- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (required: note, call or email), the contact or deal it relates to, a description (required) and when it happened, and optionally a follow-up date and whether it's done.
 
 ### Sample data
 
